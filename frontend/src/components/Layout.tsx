@@ -9,12 +9,14 @@ import {
   LayoutDashboard,
   MapPin,
   Menu,
+  MessageSquare,
   Scale,
   Sprout,
   TrendingUp,
   X,
 } from 'lucide-react';
 import type { Mandi, PageId } from '../types';
+import { ChatWidget } from './ChatWidget';
 import { DemoBanner } from './DemoBanner';
 
 interface LayoutProps {
@@ -35,6 +37,7 @@ const NAV_ITEMS: Array<{ id: PageId; label: string; icon: React.ComponentType<{ 
   { id: 'advisor', label: 'Selling Advisor', icon: Compass },
   { id: 'calculator', label: 'Profit Calculator', icon: Calculator },
   { id: 'history', label: 'Historical Analysis', icon: TrendingUp },
+  { id: 'chat', label: 'AI Assistant', icon: MessageSquare },
   { id: 'about', label: 'About Platform', icon: Info },
 ];
 
@@ -178,6 +181,8 @@ export function Layout({
           {children}
         </main>
       </div>
+
+      {activePage !== 'chat' && <ChatWidget />}
     </div>
   );
 }

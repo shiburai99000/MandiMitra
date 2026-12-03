@@ -3,6 +3,8 @@ import pandas as pd
 
 from database import get_connection
 from analytics import compute_price_history_metrics, generate_selling_recommendation
+from chatbot import chat_with_gemini
+from config import GEMINI_API_KEY, GEMINI_MODEL
 
 api_bp = Blueprint("api", __name__, url_prefix="/api")
 
@@ -587,3 +589,39 @@ def get_demo_scenarios():
             ],
         }
     )
+
+
+@api_bp.route("/chat/status", methods=["GET"])
+def chat_status():
+    return jsonify(
+        {
+            "configured": bool(GEMINI_API_KEY),
+            "model": GEMINI_MODEL,
+        }
+    )
+
+
+@api_bp.route("/chat", methods=["POST"])
+def chat():
+    data = request.get_json(silent=True) or {}
+    message = str(data.get("message", "")).strip()
+    if not message:
+        return jsonify({"error": "Message cannot be empty."}), 400
+
+    previous_interaction_id = data.get("previous_interaction_id")
+    if previous_interaction_id is not None:
+        previous_interaction_id = str(previous_interaction_id).strip() or None
+
+    api_key_override = request.headers.get("X-Gemini-Api-Key") or data.get("api_key")
+
+    try:
+        result = chat_with_gemini(
+            message=message,
+            previous_interaction_id=previous_interaction_id,
+            api_key_override=api_key_override,
+        )
+        return jsonify(result)
+    except ValueError as exc:
+        return jsonify({"error": str(exc), "needs_api_key": True}), 400
+    except Exception as exc:
+        return jsonify({"error": f"Gemini request failed: {exc}"}), 502

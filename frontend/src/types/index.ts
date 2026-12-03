@@ -6,6 +6,7 @@ export type PageId =
   | 'advisor'
   | 'calculator'
   | 'history'
+  | 'chat'
   | 'about';
 
 export interface Crop {
@@ -208,4 +209,22 @@ export interface DemoScenario {
   mandi: string;
   quantity_quintals: number;
   holding_days: number;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  timestamp: string;
+}
+
+export interface ChatStatusResponse {
+  configured: boolean;
+  model: string;
+}
+
+export interface ChatResponse {
+  reply: string;
+  interaction_id: string;
+  model: string;
 }

@@ -1,5 +1,7 @@
 import type {
   AdvisorResponse,
+  ChatResponse,
+  ChatStatusResponse,
   Crop,
   DashboardResponse,
   DemoScenario,
@@ -108,4 +110,27 @@ export const api = {
 
   getScenarios: () =>
     request<{ is_demo_data: boolean; scenarios: DemoScenario[] }>('/scenarios'),
+
+  getChatStatus: () => request<ChatStatusResponse>('/chat/status'),
+
+  sendChatMessage: (payload: {
+    message: string;
+    previous_interaction_id?: string | null;
+    api_key?: string;
+  }) => {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+    if (payload.api_key) {
+      headers['X-Gemini-Api-Key'] = payload.api_key;
+    }
+    return request<ChatResponse>('/chat', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        message: payload.message,
+        previous_interaction_id: payload.previous_interaction_id ?? null,
+      }),
+    });
+  },
 };

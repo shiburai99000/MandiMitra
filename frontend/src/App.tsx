@@ -9,6 +9,7 @@ import { MandiComparisonPage } from './pages/MandiComparisonPage';
 import { SellingAdvisorPage } from './pages/SellingAdvisorPage';
 import { ProfitCalculatorPage } from './pages/ProfitCalculatorPage';
 import { HistoricalAnalysisPage } from './pages/HistoricalAnalysisPage';
+import { ChatPage } from './pages/ChatPage';
 import { AboutPage } from './pages/AboutPage';
 
 export function App() {
@@ -55,6 +56,7 @@ export function App() {
       {activePage === 'advisor' && <SellingAdvisorPage crops={crops} mandis={mandis} />}
       {activePage === 'calculator' && <ProfitCalculatorPage crops={crops} mandis={mandis} />}
       {activePage === 'history' && <HistoricalAnalysisPage crops={crops} mandis={mandis} />}
+      {activePage === 'chat' && <ChatPage />}
       {activePage === 'about' && <AboutPage />}
     </Layout>
   );
