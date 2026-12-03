@@ -1,4 +1,5 @@
 export type PageId =
+  | 'welcome'
   | 'dashboard'
   | 'tracker'
   | 'comparison'

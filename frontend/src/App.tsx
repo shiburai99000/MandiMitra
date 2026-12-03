@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api } from './services/api';
 import type { Crop, Mandi, PageId } from './types';
 import { Layout } from './components/Layout';
+import { WelcomePage } from './pages/WelcomePage';
 import { DashboardPage } from './pages/DashboardPage';
 import { CropTrackerPage } from './pages/CropTrackerPage';
 import { MandiComparisonPage } from './pages/MandiComparisonPage';
@@ -11,7 +12,7 @@ import { HistoricalAnalysisPage } from './pages/HistoricalAnalysisPage';
 import { AboutPage } from './pages/AboutPage';
 
 export function App() {
-  const [activePage, setActivePage] = useState<PageId>('dashboard');
+  const [activePage, setActivePage] = useState<PageId>('welcome');
   const [selectedLocation, setSelectedLocation] = useState('All');
   const [crops, setCrops] = useState<Crop[]>([]);
   const [mandis, setMandis] = useState<Mandi[]>([]);
@@ -38,6 +39,14 @@ export function App() {
       mandis={mandis}
       latestDate={latestDate}
     >
+      {activePage === 'welcome' && (
+        <WelcomePage
+          onNavigate={setActivePage}
+          cropCount={crops.length}
+          mandiCount={mandis.length}
+          latestDate={latestDate}
+        />
+      )}
       {activePage === 'dashboard' && (
         <DashboardPage selectedLocation={selectedLocation} onNavigate={setActivePage} />
       )}

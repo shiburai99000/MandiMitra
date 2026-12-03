@@ -4,6 +4,7 @@ import {
   Calculator,
   Calendar,
   Compass,
+  Home,
   Info,
   LayoutDashboard,
   MapPin,
@@ -27,6 +28,7 @@ interface LayoutProps {
 }
 
 const NAV_ITEMS: Array<{ id: PageId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
+  { id: 'welcome', label: 'Welcome', icon: Home },
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'tracker', label: 'Crop Price Tracker', icon: Sprout },
   { id: 'comparison', label: 'Mandi Comparison', icon: Scale },
